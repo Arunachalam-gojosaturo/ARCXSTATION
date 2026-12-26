@@ -52,8 +52,7 @@ const mustHave = [
   '_e2zsZGYQ_g',
   'SIENNA SPIRO - The End Of The World',
   'Arunachalam-gojosaturo',
-  'com.arcxstation.app',
-  'LUNA'
+  'com.arcxstation.app'
 ];
 for (const needle of mustHave) {
   if (!configTxt.includes(needle)) errors.push(`Missing required config value: ${needle}`);
@@ -63,7 +62,7 @@ for (const needle of mustHave) {
 const forbidden = [
   'aqz-KE-bpKQ',
   '37i9dQZF1DXcBWIGoYBM5M',
-  'Sudhakaran7/SK-Vision',
+  'raw.githack.com/Sudhakaran7/SK-Vision',
   'skvision-cast-',
   'AIzaSy',
   'sk-proj-'

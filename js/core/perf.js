@@ -113,7 +113,7 @@ export class PerformanceMonitor {
     this._windowStart = now;
 
     // Adaptive resolution / inference scaling (only in Auto mode)
-    if (this.mode === 'auto' && now - this._lastAdjust > 4000) {
+    if (this.mode === 'auto' && now - this._lastAdjust > 2500) {
       this._evaluateAuto(now, handsActive);
     }
 
@@ -121,10 +121,10 @@ export class PerformanceMonitor {
   }
 
   _evaluateAuto(now, handsActive) {
-    if (this.renderFps > 0 && this.renderFps < 23) {
+    if (this.renderFps > 0 && this.renderFps < 22) {
       this._lowStreak++;
       this._highStreak = 0;
-    } else if (this.renderFps >= 34 && (!handsActive || this.avgInferMs < 24)) {
+    } else if (this.renderFps >= 32 && (!handsActive || this.avgInferMs < 26)) {
       this._highStreak++;
       this._lowStreak = 0;
     } else {
@@ -132,7 +132,7 @@ export class PerformanceMonitor {
       this._highStreak = 0;
     }
 
-    if (this._lowStreak >= 3) {
+    if (this._lowStreak >= 2) {
       const next = this.activeTier === 'high' ? 'balanced' : 'low';
       if (next !== this.activeTier) {
         this.activeTier = next;

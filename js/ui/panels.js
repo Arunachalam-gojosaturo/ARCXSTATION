@@ -329,11 +329,11 @@ export class PanelManager {
     this.minimized.clear();
 
     if (workspaceId === 'command') {
-      placeRel('vid', 0, 0.04, 1780, true);
-      placeRel('luna', -0.68, 0.0, 1380, true);
-      placeRel('sysmon', 0.68, 0.02, 1380, true);
-      placeRel('clock', 0.68, 0.34, 1340, true);
-      placeRel('wx', 0.68, -0.32, 1360, true);
+      placeRel('vid', 0, 0.04, 1740, true);
+      placeRel('gh', -0.68, 0.01, 1340, true);
+      placeRel('sysmon', 0.68, 0.02, 1340, true);
+      placeRel('clock', 0.68, 0.34, 1320, true);
+      placeRel('wx', 0.68, -0.32, 1340, true);
     } else if (workspaceId === 'dev') {
       placeRel('web', -0.58, 0.02, 1360, true);
       placeRel('term', 0.0, 0.02, 1300, true);
@@ -346,9 +346,10 @@ export class PanelManager {
       placeRel('ps', -0.82, 0.0, 1700, false);
       placeRel('stocks', 0.92, 0.0, 1420, false);
     } else if (workspaceId === 'ar') {
-      placeRel('info', -0.55, 0.0, 1320, true);
-      placeRel('clock', 0.55, 0.16, 1320, true);
-      placeRel('wx', 0.55, -0.2, 1320, true);
+      placeRel('info', -0.56, 0.0, 1320, true);
+      placeRel('gh', 0.56, 0.04, 1340, true);
+      placeRel('clock', 0.0, 0.30, 1320, true);
+      placeRel('wx', 0.0, -0.26, 1320, true);
     }
     this.onMinimizedChange([]);
     this.markDirty();

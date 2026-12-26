@@ -40,8 +40,8 @@
       <span id="chipT">Initializing…</span>
     </button>
     <div class="hud-quick">
-      <button class="qbtn" data-act="github" title="GitHub Profile">⌥ GitHub</button>
-      <button class="qbtn" data-act="lunaHere" title="LUNA AI Assistant">◉ LUNA</button>
+      <button class="qbtn" data-act="github" title="GitHub Profile Popup">⌥ GitHub</button>
+      <button class="qbtn" data-act="gameMode" id="bTurboTop" title="Pause hand tracking for maximum FPS">⚡ FPS</button>
       <button class="qbtn" data-act="vrOpen" title="Mobile VR Mode">VR</button>
     </div>
   </div>
@@ -85,7 +85,7 @@
     <div class="row">
       <button data-act="ytHere">YouTube</button>
       <button data-act="spotify">Spotify</button>
-      <button data-act="lunaHere">LUNA AI</button>
+      <button data-act="ghHere">GitHub Card</button>
       <button data-act="termHere">Terminal</button>
       <button data-act="editorHere">Code Editor</button>
       <button data-act="filesHere">Files</button>
@@ -93,22 +93,22 @@
       <button data-act="sysmonHere">Monitor</button>
       <button data-act="psHere">Remote Desktop</button>
       <button data-act="stHere">Markets</button>
-      <button data-act="github">GitHub</button>
+      <button data-act="github">GitHub Popup</button>
       <button data-act="vrOpen">VR Mode</button>
     </div>
 
     <h3>Performance Profile (vivo T1 Pro 5G tuned)</h3>
     <div class="row">
       <button data-act="perfTier" data-tier="auto" id="pfAuto" class="sel">Auto</button>
-      <button data-act="perfTier" data-tier="low" id="pfLow">Eco 480p</button>
-      <button data-act="perfTier" data-tier="balanced" id="pfBal">Balanced 540p</button>
-      <button data-act="perfTier" data-tier="high" id="pfHigh">High 720p</button>
+      <button data-act="perfTier" data-tier="low" id="pfLow">Turbo 360p</button>
+      <button data-act="perfTier" data-tier="balanced" id="pfBal">Balanced 480p</button>
+      <button data-act="perfTier" data-tier="high" id="pfHigh">High 540p</button>
       <button data-act="gameMode" id="bPauseTrack">Pause Tracking</button>
     </div>
 
     <h3>Hand Tracking &amp; Gesture Calibration</h3>
     <div class="calib-grid">
-      <label class="calib-item"><span>Inference Cap <b id="valInferHz">24 Hz</b></span><input type="range" id="rngInferHz" min="10" max="30" step="2" value="24"></label>
+      <label class="calib-item"><span>Inference Cap <b id="valInferHz">18 Hz</b></span><input type="range" id="rngInferHz" min="8" max="30" step="2" value="18"></label>
       <label class="calib-item"><span>Pinch Threshold <b id="valPinch">0.34</b></span><input type="range" id="rngPinch" min="0.22" max="0.46" step="0.02" value="0.34"></label>
       <label class="calib-item"><span>Dwell Click <b id="valDwell">0.50 s</b></span><input type="range" id="rngDwell" min="0.30" max="1.00" step="0.05" value="0.50"></label>
       <label class="calib-item"><span>Confidence <b id="valConf">0.50</b></span><input type="range" id="rngConf" min="0.30" max="0.85" step="0.05" value="0.50"></label>
@@ -218,8 +218,8 @@
     <div class="brand-tag">Immersive Personal Computing Environment</div>
     <div class="boot-meta">
       <span class="boot-pill">OWNER: ARUNACHALAM M.</span>
-      <span class="boot-pill">AI: LUNA</span>
-      <span class="boot-pill">v2.0</span>
+      <span class="boot-pill">@ARUNACHALAM-GOJOSATURO</span>
+      <span class="boot-pill">v2.1</span>
     </div>
     <ul class="boot-tips">
       <li>Grant camera, motion, and optional microphone/location permissions for full AR workstation features.</li>

@@ -5,7 +5,7 @@
 import { DEFAULT_SETTINGS } from '../config.js';
 
 export const KEYS = Object.freeze({
-  layout: 'arcx-layout-v2',
+  layout: 'arcx-layout-v3',
   legacyLayout: 'skv-layout-v1',
   settings: 'arcx-settings-v2',
   bestScore: 'arcx-best-score',

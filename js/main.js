@@ -6,7 +6,7 @@
  * and real-time performance telemetry.
  */
 import * as THREE from 'three';
-import { BRAND, MEDIA, WORKSPACES } from './config.js';
+import { BRAND, GITHUB, MEDIA, WORKSPACES } from './config.js';
 import { PerformanceMonitor } from './core/perf.js';
 import { initBattery, getSystemSnapshot } from './core/system.js';
 import {
@@ -32,10 +32,9 @@ import { HandTracker } from './tracking/handTracker.js';
 import { GestureEngine } from './tracking/gestures.js';
 import { PanelManager } from './ui/panels.js';
 import { RadialLauncher } from './ui/launcher.js';
-import { GitHubModal } from './ui/githubModal.js';
+import { GitHubModal, GitHubPanelCard } from './ui/githubModal.js';
 import { YouTubePlayer, parseYouTubeId } from './integrations/youtube.js';
 import { SpotifyPlayer } from './integrations/spotify.js';
-import { LunaAssistant } from './integrations/luna.js';
 import { RemoteDesktopClient } from './integrations/remoteDesktop.js';
 import { loadWeather } from './integrations/weather.js';
 import { MARKET_SYMS, INDIA_SYMS, loadStockChart, loadStockOverview } from './integrations/stocks.js';
@@ -197,38 +196,18 @@ const spPanel = pm.create({
     </div>`
 });
 
-const lunaPanel = pm.create({
-  id: 'luna',
-  title: 'LUNA // AI ASSISTANT',
-  width: 470,
-  dist: 1360,
+const ghPanel = pm.create({
+  id: 'gh',
+  title: `GITHUB // ${GITHUB.username.toUpperCase()}`,
+  width: 440,
+  dist: 1340,
   html: `
-    <div class="luna-status-row">
-      <i class="luna-dot st-unconfigured"></i>
-      <span class="luna-status">Backend Unconfigured</span>
-      <button data-act="lunaCfg" style="margin-left:auto;min-height:30px;padding:0 10px;font-size:12px">⚙ Config</button>
-      <button data-act="lunaClear" style="min-height:30px;padding:0 10px;font-size:12px">Clear</button>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <span class="sub ghp-status" style="font-family:var(--font-mono)">Loading…</span>
+      <a class="sub" href="${GITHUB.profileUrl}" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none">@${GITHUB.username} ↗</a>
     </div>
-    <div class="luna-cfg" hidden>
-      <input class="luna-endpoint" type="url" placeholder="LUNA Endpoint (https://... or wss://...)">
-      <div class="row">
-        <input class="luna-header" placeholder="Auth header (Authorization)" style="flex:1;min-width:120px">
-        <input class="luna-token" type="password" placeholder="Session token (not saved)" style="flex:1;min-width:120px">
-      </div>
-      <div class="row">
-        <input class="luna-wakeword" placeholder="Wake phrase (hey luna)" style="flex:1">
-        <button data-act="lunaSaveCfg" class="btn-pri">Save</button>
-      </div>
-      <p class="sub" style="margin:0">Token stays strictly in RAM for this session. Configure your real LUNA server endpoint.</p>
-    </div>
-    <canvas class="luna-wave" width="420" height="52"></canvas>
-    <div class="luna-log"></div>
-    <div class="row">
-      <input class="luna-input" placeholder="Message LUNA…" style="flex:1;min-width:140px">
-      <button data-act="lunaSend" class="btn-pri">Send</button>
-      <button data-act="lunaMic" class="luna-mic" title="Voice input">🎙</button>
-      <button data-act="lunaWake" class="luna-wake" title="Toggle wake word">◎</button>
-      <button data-act="lunaMute" title="Stop speech">■</button>
+    <div class="ghp-body">
+      <div class="arc-spinner" style="margin:26px auto"></div>
     </div>`
 });
 
@@ -345,7 +324,7 @@ const kbPanel = pm.create({
       <button data-act="kGo" class="btn-pri">Browse / Search</button>
       <button data-act="kYT">Play YT</button>
       <button data-act="kStock">Stock Chart</button>
-      <button data-act="kLuna">Send to LUNA</button>
+      <button data-act="kClose">Close</button>
     </div>`
 });
 
@@ -437,7 +416,7 @@ const wxPanel = pm.create({
 // ---------- Instantiate Integration Controllers ----------
 const ytPlayer = new YouTubePlayer(vidPanel.element, toast);
 const spPlayer = new SpotifyPlayer(spPanel.element, toast);
-const luna = new LunaAssistant(lunaPanel.element, settings, persistSettings, toast);
+const ghCard = new GitHubPanelCard(ghPanel.element);
 const remote = new RemoteDesktopClient(psPanel.element, settings, persistSettings, toast);
 const editor = new CodeEditorPanel(editorPanel.element, toast);
 const files = new FileManagerPanel(
@@ -457,11 +436,7 @@ const terminal = new WorkstationTerminal(termPanel.element, {
   openPanel: id => pm.front(id),
   switchWorkspace: id => switchWorkspace(id),
   openGitHub: () => githubModal.open(),
-  openVR: () => vr.enter(),
-  sendLuna: msg => {
-    pm.front('luna');
-    luna.send(msg);
-  }
+  openVR: () => vr.enter()
 });
 
 // ---------- Workspace Bar ----------
@@ -757,7 +732,8 @@ const actions = {
   // Panels
   ytHere: () => { pm.front('vid'); toggleMenu(false); },
   spotify: () => { spPlayer.init(); pm.front('sp'); toggleMenu(false); },
-  lunaHere: () => { pm.front('luna'); toggleMenu(false); },
+  ghHere: () => { pm.front('gh'); ghCard.load(false); toggleMenu(false); },
+  ghRefresh: () => { ghCard.load(true); toast('Refreshing GitHub profile…'); },
   sysmonHere: () => { pm.front('sysmon'); updateSysMonitorUI(); toggleMenu(false); },
   termHere: () => { pm.front('term'); toggleMenu(false); },
   editorHere: () => { pm.front('editor'); toggleMenu(false); },
@@ -811,15 +787,6 @@ const actions = {
   spFwd: () => spPlayer.seekBy(15),
   spRetry: () => spPlayer.retry(),
 
-  // LUNA AI
-  lunaCfg: () => luna.toggleConfig(),
-  lunaSaveCfg: () => luna.saveConfig(),
-  lunaClear: () => luna.clearMemory(),
-  lunaSend: () => luna.send(),
-  lunaMic: () => luna.toggleVoiceInput(),
-  lunaWake: () => luna.toggleWakeWord(),
-  lunaMute: () => luna.stopSpeaking(),
-
   // Terminal / Editor / Files
   termExec: () => {
     const inp = pm.query('term', '.term-in');
@@ -866,13 +833,7 @@ const actions = {
     loadStockChart(stocksPanel.element, s, s);
     pm.front('stocks');
   },
-  kLuna: () => {
-    if (!kText.trim()) return;
-    pm.front('luna');
-    luna.send(kText.trim());
-    kText = '';
-    pm.query('kb', '.ktext').textContent = '';
-  },
+  kClose: () => pm.close('kb'),
 
   // Remote Desktop
   psCode: () => { toggleMenu(true); $('#castCode').focus(); },
@@ -887,9 +848,14 @@ const actions = {
   gameMode: el => {
     const next = !tracker.paused;
     tracker.setPaused(next);
-    el.textContent = next ? '⚡ Game Mode: ON' : '⚡ Game Mode';
+    const topBtn = $('#bTurboTop');
+    if (topBtn) topBtn.classList.toggle('sel', next);
+    if (topBtn) topBtn.textContent = next ? '⚡ FPS ON' : '⚡ FPS';
+    const gmBtn = psPanel.element.querySelector('.gmB');
+    if (gmBtn) gmBtn.textContent = next ? '⚡ Game Mode: ON' : '⚡ Game Mode';
     $('#bPauseTrack').textContent = next ? 'Resume Tracking' : 'Pause Tracking';
-    toast(next ? 'Hand tracking paused to maximize streaming FPS' : 'Hand tracking resumed');
+    if (el && el.id === 'bPauseTrack') el.textContent = next ? 'Resume Tracking' : 'Pause Tracking';
+    toast(next ? 'Hand tracking paused for maximum FPS (20–30+)' : 'Hand tracking resumed');
   },
 
   // Stocks
@@ -1024,12 +990,9 @@ $('#ghModal').addEventListener('click', e => {
   if (e.target === $('#ghModal')) githubModal.close();
 });
 
-// Enter key support on Terminal / LUNA / URL inputs
+// Enter key support on Terminal input
 pm.query('term', '.term-in').addEventListener('keydown', e => {
   if (e.key === 'Enter') actions.termExec();
-});
-pm.query('luna', '.luna-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') luna.send();
 });
 
 // Calibration controls
@@ -1132,9 +1095,9 @@ document.addEventListener('pointerup', () => {
 
 window.addEventListener('resize', () => engine.resize());
 
-// Network status updates for LUNA
-window.addEventListener('online', () => { luna.refreshConnectionState(); toast('Back online'); });
-window.addEventListener('offline', () => { luna.refreshConnectionState(); toast('Offline mode'); });
+// Network status updates
+window.addEventListener('online', () => { ghCard.load(false); toast('Back online'); });
+window.addEventListener('offline', () => { toast('Offline mode'); });
 
 // ---------- Layout Persistence (Dirty-checked!) ----------
 const yawOf = v => Math.atan2(-v.x, -v.z);
@@ -1222,16 +1185,27 @@ function loop(now) {
   cameraPipe.sampleFrameFallback();
 
   // Schedule inference strictly once per new camera frame and respect frame budget
-  const stressed = perf.avgFrameMs > 40;
-  tracker.step(now, stressed);
+  const stressed = perf.avgFrameMs > 36;
+  const ranInference = tracker.step(now, stressed);
 
-  const tips = gestures.process(tracker.lastResult, dt, now, {
-    mode,
-    ringOn: launcher.open,
-    menuOpen: !menuEl.hidden,
-    isDragging: !!pm.drag,
-    drawColor: fx.penColor
-  });
+  let tips = [];
+  if (!tracker.paused && (ranInference || gestures.dwellT > 0 || gestures.palmT > 0 || launcher.open || mode === 'game')) {
+    tips = gestures.process(tracker.lastResult, dt, now, {
+      mode,
+      ringOn: launcher.open,
+      menuOpen: !menuEl.hidden,
+      isDragging: !!pm.drag,
+      drawColor: fx.penColor
+    });
+  } else if (tracker.paused && !gestures._wasClean) {
+    tips = gestures.process(null, dt, now, {
+      mode,
+      ringOn: launcher.open,
+      menuOpen: !menuEl.hidden,
+      isDragging: !!pm.drag,
+      drawColor: fx.penColor
+    });
+  }
   if (touchTip) tips.push(touchTip);
 
   const gameActive = fx.updateGame(dt, tips, scoreEl, score => {
@@ -1244,9 +1218,8 @@ function loop(now) {
   if (env.active) env.draw();
   fx.draw(dt);
 
-  // Panel-local lightweight visualizers (only tick when panel is visible)
+  // Panel-local lightweight visualizer (throttled internally to ~20 Hz)
   ytPlayer.renderVisualizer(dt, !vidPanel.element.hidden);
-  luna.renderWaveform(dt, !lunaPanel.element.hidden);
 
   engine.render({
     hasGlContent: objMoved || gameActive || fx.balloons.length > 0,
@@ -1284,7 +1257,6 @@ function pauseForBackground() {
     rafId = null;
   }
   cameraPipe.pause();
-  luna.pauseForBackground();
   motion.active = false;
 }
 
@@ -1355,6 +1327,7 @@ $('#go').addEventListener('click', async () => {
 
   setBootProgress(94, 'Mounting ARCXSTATION workspace…');
   ytPlayer.load(MEDIA.youtube.videoId);
+  ghCard.load(false);
   tickClock();
   loadWeather(wxPanel.element);
   restoreLayout();

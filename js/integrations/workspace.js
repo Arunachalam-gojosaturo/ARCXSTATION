@@ -46,7 +46,7 @@ export class WorkstationTerminal {
     const v = verb.toLowerCase();
 
     if (v === 'help') {
-      this.print('Commands: help, status, fps, sysinfo, open <panel>, ws <command|dev|media|ar>, github, luna <msg>, yt, spotify, vr, clear, arch');
+      this.print('Commands: help, status, fps, sysinfo, open <panel>, ws <command|dev|media|ar>, github, yt, spotify, vr, clear, arch');
     } else if (v === 'clear') {
       this.outEl.innerHTML = '';
     } else if (v === 'fps') {
@@ -60,7 +60,7 @@ export class WorkstationTerminal {
       this.print(`Network: ${info.network.online ? info.network.type : 'Offline'}${info.network.rtt ? ` (${info.network.rtt})` : ''}`);
       this.print(`Camera: ${this.deps.camera.status} (${this.deps.camera.getResolutionLabel()}) | Tracking: ${this.deps.tracker.status} (${this.deps.tracker.delegate})`);
     } else if (v === 'open') {
-      if (!arg) this.print('Usage: open <vid|sp|luna|web|editor|files|sysmon|ps|stocks|kb|info>', 'warn');
+      if (!arg) this.print('Usage: open <vid|sp|gh|web|editor|files|sysmon|ps|stocks|kb|info>', 'warn');
       else this.deps.openPanel(arg);
     } else if (v === 'ws') {
       if (!arg) this.print('Workspaces: command, dev, media, ar', 'warn');
@@ -77,12 +77,6 @@ export class WorkstationTerminal {
     } else if (v === 'vr') {
       this.print('Entering Mobile VR Mode…');
       this.deps.openVR();
-    } else if (v === 'luna') {
-      if (!arg) {
-        this.deps.openPanel('luna');
-      } else {
-        this.deps.sendLuna(arg);
-      }
     } else if (v === 'arch') {
       this.print('Opening Remote Workstation (Arch Linux / Hyprland WebRTC + Sunshine/Moonlight)…');
       this.deps.openPanel('ps');

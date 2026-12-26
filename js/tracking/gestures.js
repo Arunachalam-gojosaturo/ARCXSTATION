@@ -48,6 +48,8 @@ export class GestureEngine {
 
     // Reusable swipe history ring buffer (wrist x/time)
     this._wristHist = [];
+    this._lastPickMs = 0;
+    this._lastAimPanel = null;
     // Pre-allocated screen landmark buffers for up to 2 hands × 21 points
     this._ptBuf = [
       Array.from({ length: 21 }, () => [0, 0]),
@@ -241,12 +243,15 @@ export class GestureEngine {
       this.cb.onPinchMove(this.cursor.x, this.cursor.y, size, h2Pinch);
     }
 
-    // Hover picking (disabled during pinch to keep sticky target)
-    if (!this.pinching) {
+    // Hover & panel hit-test throttled to ~22 Hz (prevents synchronous layout flush every frame)
+    const doPick = now - this._lastPickMs >= 45;
+    if (!this.pinching && doPick) {
+      this._lastPickMs = now;
       this._setHover(this.cb.pickElement(this.cursor.x, this.cursor.y));
+      this._lastAimPanel = mode === 'ui' && !this.hoverEl ? this.cb.panelAt(this.cursor.x, this.cursor.y) : null;
+      this.cb.onAimPanel(this._lastAimPanel);
     }
-    const overPanel = !this.pinching && mode === 'ui' && !this.hoverEl ? this.cb.panelAt(this.cursor.x, this.cursor.y) : null;
-    this.cb.onAimPanel(overPanel);
+    const overPanel = !this.pinching ? this._lastAimPanel : null;
 
     // Point-and-hold dwell click
     if (pointing && !this.pinching && this.hoverEl && this.hoverEl !== this.dwellDone) {
@@ -353,11 +358,8 @@ export class GestureEngine {
     const accent = mode === 'draw' ? drawColor : hot ? '#00e5ff' : '#d8f6ff';
 
     if (!pointing) {
-      const grad = ctx.createLinearGradient(P[0][0], P[0][1], this.cursor.x, this.cursor.y);
-      grad.addColorStop(0, 'rgba(0,229,255,0)');
-      grad.addColorStop(1, hot ? 'rgba(0,229,255,0.92)' : 'rgba(216,246,255,0.55)');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = hot ? 'rgba(0,229,255,0.85)' : 'rgba(216,246,255,0.48)';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(P[0][0], P[0][1]);
       ctx.lineTo(this.cursor.x, this.cursor.y);

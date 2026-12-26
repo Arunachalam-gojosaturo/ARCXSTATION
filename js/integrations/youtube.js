@@ -45,6 +45,8 @@ export class YouTubePlayer {
     this.mic = new MicLevelMeter();
     this.micMode = false;
     this._phase = 0;
+    this._vizGrad = null;
+    this._vizTimer = 0;
     this._onMessage = this._handleMessage.bind(this);
     window.addEventListener('message', this._onMessage);
   }
@@ -174,17 +176,31 @@ export class YouTubePlayer {
 
   renderVisualizer(dt, visible) {
     if (!visible || !this.vizCtx || !this.vizCanvas) return;
+    // Throttle visualizer redraw to ~20 Hz to save mobile Canvas2D bandwidth
+    this._vizTimer += dt;
+    if (this._vizTimer < 0.05) return;
+    const stepDt = this._vizTimer;
+    this._vizTimer = 0;
+
     const ctx = this.vizCtx;
     const w = this.vizCanvas.width;
     const h = this.vizCanvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    const bars = 28;
+    if (!this._vizGrad) {
+      this._vizGrad = ctx.createLinearGradient(0, 0, 0, h);
+      this._vizGrad.addColorStop(0, '#00e5ff');
+      this._vizGrad.addColorStop(0.65, '#2979ff');
+      this._vizGrad.addColorStop(1, 'rgba(124,77,255,0.35)');
+    }
+    ctx.fillStyle = this._vizGrad;
+
+    const bars = 22;
     const gap = 3;
     const bw = (w - gap * (bars - 1)) / bars;
     const bins = this.micMode ? this.mic.getBins() : null;
     const playing = this.state === 1;
-    this._phase += dt * (playing ? 5.2 : 1.2);
+    this._phase += stepDt * (playing ? 5.2 : 1.2);
 
     for (let i = 0; i < bars; i++) {
       let amp;
@@ -196,13 +212,7 @@ export class YouTubePlayer {
         amp = 0.08 + 0.08 * Math.abs(Math.sin(this._phase + i * 0.35));
       }
       const bh = Math.max(3, amp * (h - 4));
-      const x = i * (bw + gap);
-      const y = h - bh;
-      const grad = ctx.createLinearGradient(0, y, 0, h);
-      grad.addColorStop(0, i % 3 === 0 ? '#7c4dff' : '#00e5ff');
-      grad.addColorStop(1, 'rgba(41,121,255,0.28)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(x, y, bw, bh);
+      ctx.fillRect(i * (bw + gap), h - bh, bw, bh);
     }
   }
 

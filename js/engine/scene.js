@@ -153,8 +153,9 @@ export class SceneEngine {
   }
 
   cameraChanged() {
+    // 0.0022 rad deadzone removes invisible micro-jitter CSS3DRenderer matrix re-writes
     const angle = this._lastCamQuat.angleTo(this.camera.quaternion);
-    if (angle > 0.0008) {
+    if (angle > 0.0022) {
       this._lastCamQuat.copy(this.camera.quaternion);
       this.cssDirty = true;
       this.glDirty = true;
