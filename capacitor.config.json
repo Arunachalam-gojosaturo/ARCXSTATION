@@ -1,0 +1,22 @@
+{
+  "appId": "com.arcxstation.app",
+  "appName": "ARCXSTATION",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#02050a",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#02050a",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="sbg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#0b223b"/>
+      <stop offset="48%" stop-color="#050a14"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </radialGradient>
+    <radialGradient id="score" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#7cf3ff"/>
+      <stop offset="72%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#sbg)"/>
+  <g transform="translate(540,860)">
+    <circle r="210" fill="none" stroke="#00e5ff" stroke-width="6" opacity="0.45"/>
+    <circle r="170" fill="none" stroke="#2979ff" stroke-width="18" stroke-dasharray="36 22" opacity="0.72"/>
+    <circle r="126" fill="none" stroke="#7c4dff" stroke-width="5" opacity="0.8"/>
+    <polygon points="0,-102 88,52 -88,52" fill="none" stroke="#9bf8ff" stroke-width="8" stroke-linejoin="round"/>
+    <circle r="76" fill="url(#score)"/>
+  </g>
+  <text x="540" y="1210" fill="#ecf6ff" font-family="sans-serif" font-size="68" font-weight="700" letter-spacing="14" text-anchor="middle">ARCXSTATION</text>
+  <text x="540" y="1265" fill="#7aa8cc" font-family="sans-serif" font-size="22" letter-spacing="8" text-anchor="middle">IMMERSIVE PERSONAL COMPUTING ENVIRONMENT</text>
+</svg>

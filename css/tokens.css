@@ -1,0 +1,230 @@
+/* ARCXSTATION Design Tokens — Futuristic Workstation Aesthetic */
+:root {
+  --bg-void: #02050a;
+  --bg-charcoal: #070d18;
+  --glass: rgba(7, 13, 24, 0.78);
+  --glass-strong: rgba(5, 10, 20, 0.90);
+  --glass-border: rgba(0, 229, 255, 0.22);
+  --glass-border-hi: rgba(0, 229, 255, 0.62);
+
+  --acc: #00e5ff;
+  --acc-blue: #2979ff;
+  --acc-violet: #7c4dff;
+  --ok: #2efca6;
+  --warn: #ffb020;
+  --danger: #ff4769;
+
+  --ink: #ecf6ff;
+  --ink-dim: #9cb6d4;
+  --ink-muted: #6e88a6;
+
+  --font-display: "Orbitron", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ui: "Space Grotesk", -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-panel: 20px;
+  --radius-sm: 12px;
+  --shadow-panel: 0 26px 70px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(0, 229, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-glow: 0 0 24px rgba(0, 229, 255, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--ink);
+  font: 15px/1.45 var(--font-ui);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#cam,
+#env,
+#gl,
+#fx,
+#hands {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#cam {
+  object-fit: cover;
+  transition: opacity 0.45s ease;
+  background: #02050a;
+}
+
+#env {
+  display: none;
+}
+
+#gl,
+#fx,
+#hands {
+  pointer-events: none;
+}
+
+#gl { z-index: 3; }
+#fx { z-index: 4; }
+#hands { z-index: 5; }
+
+#world {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+#world > div {
+  pointer-events: none;
+}
+
+/* Shared Controls */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 600 14px/1 var(--font-ui);
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(14, 24, 42, 0.72);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  letter-spacing: 0.02em;
+}
+
+button:hover,
+button.hover,
+.btn:hover {
+  background: rgba(0, 229, 255, 0.18);
+  border-color: var(--acc);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+}
+
+button:active,
+button.flash {
+  transform: scale(0.94);
+  background: var(--acc);
+  color: #021018;
+  border-color: var(--acc);
+}
+
+button.sel {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: var(--acc);
+  color: var(--acc);
+}
+
+button.btn-pri,
+.btn.btn-pri {
+  background: linear-gradient(135deg, var(--acc), var(--acc-blue));
+  color: #021018;
+  border: 0;
+  font-weight: 700;
+}
+
+button.danger {
+  border-color: rgba(255, 71, 105, 0.45);
+  color: #ff9cb0;
+}
+
+button.danger:hover {
+  background: rgba(255, 71, 105, 0.22);
+  border-color: var(--danger);
+}
+
+button.disabled,
+.btn.disabled {
+  opacity: 0.55;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="password"],
+input:not([type]),
+select,
+textarea {
+  font: 14px/1.35 var(--font-ui);
+  color: var(--ink);
+  background: rgba(4, 9, 18, 0.85);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  min-height: 42px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.14);
+}
+
+input[type="range"] {
+  accent-color: var(--acc);
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sub {
+  font-size: 12.5px;
+  color: var(--ink-dim);
+}
+
+/* Reduced Motion Respect */
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Utility */
+[hidden] {
+  display: none !important;
+}
+
+.arc-spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 229, 255, 0.2);
+  border-top-color: var(--acc);
+  border-right-color: var(--acc-violet);
+  animation: arcSpin 0.9s linear infinite;
+  margin: auto;
+}
+
+@keyframes arcSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes arcPulse {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes arcFadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

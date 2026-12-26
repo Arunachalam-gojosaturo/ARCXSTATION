@@ -3,100 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SK Vision Cast</title>
+<title>ARCXSTATION Cast — Arch Linux / Desktop Host</title>
 <style>
-:root{--acc:#5ee0ff;--ink:#f4f7ff}
+:root{--acc:#00e5ff;--blue:#2979ff;--violet:#7c4dff;--ink:#eef7ff;--muted:#8aa6c8;--glass:rgba(8,14,26,.82)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#12324a 0%,#05070c 60%);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;display:grid;place-items:center;padding:28px}
-.card{width:min(860px,100%);display:grid;gap:18px}
-h1{font-size:44px;line-height:1.05;margin:0;letter-spacing:-.02em}h1 span{color:var(--acc)}
-.code{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.code b{font-size:72px;letter-spacing:.18em;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1}
-.code small{color:#aab4cc;max-width:360px}
-ol{margin:0;padding-left:22px;color:#cdd5ea}ol li{margin:4px 0}
-button{font:700 19px inherit;min-height:58px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:#001018;cursor:pointer}
-button.ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid rgba(255,255,255,.2)}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#0b213a 0%,#04070d 62%);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Space Grotesk",Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+.card{width:min(900px,100%);display:grid;gap:18px;background:var(--glass);border:1px solid rgba(0,229,255,.22);border-radius:24px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(18px)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:.08em;text-transform:uppercase}h1 span{color:var(--acc)}
+.tag{font-size:11px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.code-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.2);border-radius:16px;padding:16px 20px}
+.code-box b{font-size:56px;letter-spacing:.2em;font-variant-numeric:tabular-nums;color:var(--acc);line-height:1;font-family:"JetBrains Mono",ui-monospace,monospace}
+.code-box small{color:var(--muted);max-width:440px}
+.warn{background:rgba(124,77,255,.12);border:1px solid rgba(124,77,255,.35);border-radius:12px;padding:10px 14px;font-size:13px;color:#d6ccff}
+ol{margin:0;padding-left:20px;color:#c9ddf2}ol li{margin:4px 0}
+button{font:700 16px inherit;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--acc),var(--blue));color:#021018;cursor:pointer;letter-spacing:.04em}
+button.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:18px;border:1px solid rgba(255,255,255,.15)}
-#st{font-weight:600;color:#9fe9ff}
-.note{color:#8f9ab3;font-size:15px}
+video{width:100%;aspect-ratio:16/9;background:#02050a;border-radius:16px;border:1px solid rgba(0,229,255,.2)}
+#st{font-weight:600;color:#8befff;font-size:14px}
+#inp{font-size:12px;color:var(--muted);font-family:"JetBrains Mono",ui-monospace,monospace}
+.note{color:var(--muted);font-size:13px;margin:0}
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>SK Vision <span>Cast</span></h1>
-  <div class="code"><b id="code">····</b><small>On your iPhone in SK Vision: Menu → PS5 cast → type this code → Connect.</small></div>
+  <div class="top">
+    <div>
+      <h1>ARCX<span>STATION</span> Cast</h1>
+      <div class="tag">Private LAN / Tailscale WebRTC Host · Arch Linux · Hyprland</div>
+    </div>
+    <div id="inp">Control channel: idle</div>
+  </div>
+
+  <div class="code-box">
+    <b id="code">····</b>
+    <small>On your vivo T1 Pro 5G in <b>ARCXSTATION</b>: open <b>Remote Desktop</b> → enter this 4-digit pairing code → tap <b>Connect</b>.</small>
+  </div>
+
+  <div class="warn">
+    <b>Security notice:</b> Use only on your private home Wi-Fi, Tailscale, or WireGuard VPN. Never expose remote desktop ports directly to the public internet.
+  </div>
+
   <ol>
-    <li>Open the <b>PS Remote Play</b> app on this Mac and connect to your PS5.</li>
-    <li>Click <b>Start casting</b> below and pick the <b>PS Remote Play window</b>. In Chrome, choose <b>Entire screen</b> and switch on <b>system audio</b> if you want the sound on your phone.</li>
-    <li>Keep this tab open. Your DualSense stays connected as normal.</li>
+    <li>On <b>Arch Linux (Hyprland)</b>, ensure <code>xdg-desktop-portal-hyprland</code> and <code>pipewire</code> are running.</li>
+    <li>Click <b>Start casting</b> below and pick your Hyprland output or application window in Chromium/Brave.</li>
+    <li>Enable audio sharing if your browser supports PipeWire audio capture.</li>
+    <li>For ultra-low-latency 60+ FPS with full keyboard/mouse/gamepad control, use <b>Sunshine</b> on Arch Linux + <b>Moonlight</b> on Android.</li>
   </ol>
-  <div class="row"><button id="go">Start casting</button><button id="stop" class="ghost" hidden>Stop</button><span id="st">Getting a code…</span></div>
+
+  <div class="row">
+    <button id="go">Start casting</button>
+    <button id="stop" class="ghost" hidden>Stop</button>
+    <span id="st">Allocating pairing code…</span>
+  </div>
   <video id="pv" autoplay muted playsinline></video>
-  <p class="note">Video goes straight from this Mac to your phone over your Wi-Fi. A free PeerJS server only helps the two devices find each other. If the phone can't connect, make sure both are on the same Wi-Fi.</p>
+  <p class="note">Video travels peer-to-peer directly over WebRTC on your local network. PeerJS only assists signaling discovery.</p>
 </div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
-const st = t => $('#st').textContent = t;
+const st = t => { $('#st').textContent = t; };
+const inp = t => { $('#inp').textContent = t; };
 let stream = null, peer = null;
-/* ?ph=host:port only for local testing; normally the free PeerJS cloud is used */
-const PH = (() => { const h = new URLSearchParams(location.search).get('ph'); if (!h) return {}; const [host, port] = h.split(':'); return {host, port: +port, path: '/', secure: false}; })();
+const PH = (() => {
+  const h = new URLSearchParams(location.search).get('ph');
+  if (!h) return {};
+  const [host, port] = h.split(':');
+  return { host, port: Number(port), path: '/', secure: false };
+})();
 const waiting = [], calls = [];
-function makePeer(){
+
+function makePeer() {
   const code = String(Math.floor(1000 + Math.random() * 9000));
-  peer = new Peer('skvision-cast-' + code, {...PH, config: {iceServers: [{urls: 'stun:stun.l.google.com:19302'}]}});
-  peer.on('open', () => { $('#code').textContent = code; st(stream ? 'Casting. Waiting for phone…' : 'Ready. Click Start casting'); });
-  peer.on('error', e => { if (e.type === 'unavailable-id'){ peer.destroy(); makePeer(); } else st('Connection problem: ' + e.type); });
+  peer = new Peer('arcxstation-cast-' + code, {
+    ...PH,
+    config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }
+  });
+  peer.on('open', () => {
+    $('#code').textContent = code;
+    st(stream ? 'Casting. Waiting for ARCXSTATION client…' : 'Ready. Click Start casting');
+  });
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id') {
+      peer.destroy();
+      makePeer();
+    } else {
+      st('Connection error: ' + e.type);
+    }
+  });
   peer.on('connection', conn => {
     conn.on('data', d => {
-      if (!d || !d.hello) return;
-      if (stream) callPhone(d.hello); else { waiting.push(d.hello); st('Phone connected. Click Start casting'); }
+      if (!d) return;
+      if (d.hello) {
+        if (stream) callPhone(d.hello);
+        else {
+          waiting.push(d.hello);
+          st('Client paired. Click Start casting');
+        }
+      } else if (d.type === 'mouse_move' || d.type === 'mouse_down') {
+        // Browser security prevents OS-level cursor injection directly from JS;
+        // surface coordinates so a local helper (e.g. ydotool bridge) or Sunshine/Moonlight can be used.
+        inp(`Pointer event: ${d.type} (${(d.x * 100).toFixed(0)}%, ${(d.y * 100).toFixed(0)}%)`);
+      }
     });
+    conn.on('close', () => inp('Control channel: closed'));
   });
 }
-/* low lag: prefer H.264 (hardware decode on iPhone), cap bitrate, keep frame rate over sharpness */
-function preferH264(sdp){
-  const lines = sdp.split('\r\n'), mi = lines.findIndex(l => l.startsWith('m=video'));
+
+function preferH264(sdp) {
+  const lines = sdp.split('\r\n');
+  const mi = lines.findIndex(l => l.startsWith('m=video'));
   if (mi < 0) return sdp;
-  const h264 = lines.filter(l => /^a=rtpmap:\d+ H264\//.test(l)).map(l => l.match(/^a=rtpmap:(\d+)/)[1]);
+  const h264 = lines
+    .filter(l => /^a=rtpmap:\d+ H264\//.test(l))
+    .map(l => l.match(/^a=rtpmap:(\d+)/)[1]);
   if (!h264.length) return sdp;
-  const parts = lines[mi].split(' '), head = parts.slice(0, 3), pts = parts.slice(3);
+  const parts = lines[mi].split(' ');
+  const head = parts.slice(0, 3);
+  const pts = parts.slice(3);
   lines[mi] = [...head, ...h264.filter(p => pts.includes(p)), ...pts.filter(p => !h264.includes(p))].join(' ');
   return lines.join('\r\n');
 }
-function tune(c){
-  const pc = c.peerConnection; if (!pc) return;
-  for (const snd of pc.getSenders()){
+
+function tune(c) {
+  const pc = c.peerConnection;
+  if (!pc) return;
+  for (const snd of pc.getSenders()) {
     if (!snd.track || snd.track.kind !== 'video') continue;
-    const p = snd.getParameters(); p.encodings = p.encodings && p.encodings.length ? p.encodings : [{}];
-    p.encodings[0].maxBitrate = 8000000; p.encodings[0].maxFramerate = 60; p.degradationPreference = 'maintain-framerate';
+    const p = snd.getParameters();
+    p.encodings = p.encodings && p.encodings.length ? p.encodings : [{}];
+    p.encodings[0].maxBitrate = 8000000;
+    p.encodings[0].maxFramerate = 60;
+    p.degradationPreference = 'maintain-framerate';
     snd.setParameters(p).catch(() => {});
   }
 }
-function callPhone(id){
-  const c = peer.call(id, stream, {sdpTransform: preferH264}); calls.push(c);
-  setTimeout(() => tune(c), 1500); setTimeout(() => tune(c), 5000);
-  st('Casting to your phone 🎮');
-  c.on('close', () => st('Phone disconnected. It can reconnect with the same code'));
+
+function callPhone(id) {
+  const c = peer.call(id, stream, { sdpTransform: preferH264 });
+  calls.push(c);
+  setTimeout(() => tune(c), 1200);
+  setTimeout(() => tune(c), 4500);
+  st('Streaming live to ARCXSTATION client');
+  c.on('close', () => st('Client disconnected. It can reconnect with the same code'));
 }
+
 $('#go').onclick = async () => {
   try {
-    stream = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: {ideal: 60, max: 60}, width: {ideal: 1280}, height: {ideal: 720}}, audio: true});
-    const vt = stream.getVideoTracks()[0]; try { vt.contentHint = 'motion'; } catch {}
-  } catch { return st('Screen sharing was cancelled or blocked'); }
-  $('#pv').srcObject = stream; $('#go').hidden = true; $('#stop').hidden = false;
-  st(stream.getAudioTracks().length ? 'Casting with sound. Waiting for phone…' : 'Casting (no sound captured). Waiting for phone…');
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: { ideal: 60, max: 60 }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: true
+    });
+    const vt = stream.getVideoTracks()[0];
+    try { vt.contentHint = 'motion'; } catch {}
+  } catch {
+    return st('Screen capture cancelled or blocked');
+  }
+  $('#pv').srcObject = stream;
+  $('#go').hidden = true;
+  $('#stop').hidden = false;
+  st(stream.getAudioTracks().length ? 'Casting with audio. Waiting for client…' : 'Casting video only. Waiting for client…');
   stream.getVideoTracks()[0].addEventListener('ended', stop);
   while (waiting.length) callPhone(waiting.shift());
 };
-function stop(){
-  calls.forEach(c => c.close()); calls.length = 0;
-  if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
-  $('#pv').srcObject = null; $('#go').hidden = false; $('#stop').hidden = true; st('Stopped. Click Start casting to go again');
+
+function stop() {
+  calls.forEach(c => c.close());
+  calls.length = 0;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  $('#pv').srcObject = null;
+  $('#go').hidden = false;
+  $('#stop').hidden = true;
+  st('Stopped. Click Start casting to resume');
 }
+
 $('#stop').onclick = stop;
+window.addEventListener('beforeunload', () => {
+  stop();
+  try { peer?.destroy(); } catch {}
+});
 makePeer();
 }
 </script>

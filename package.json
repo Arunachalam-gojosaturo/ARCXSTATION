@@ -1,0 +1,24 @@
+{
+  "name": "arcxstation",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ARCXSTATION — Immersive Personal Computing Environment (Web + Capacitor Android)",
+  "author": "Arunachalam M.",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/generate-assets.mjs",
+    "build:www": "node scripts/build-www.mjs",
+    "check": "node scripts/check-code.mjs",
+    "serve": "npx --yes serve www -l 4173",
+    "cap:sync": "npm run build:www && npx cap sync android",
+    "cap:open": "npx cap open android",
+    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
